@@ -12,6 +12,8 @@
   (`supervisorctl -u dummy -p dummy status`; the dummy auth only silences a supervisor warning, the socket is root-only)
 * healthcheck: `GET http://127.0.0.1/php-fpm-ping` through Apache (checks Apache and php-fpm at once, local only)
 * `FIX_WWW_DATA=true` - `chown -R www-data:www-data /var/www` on start
+* `mod_removeip` is installed but off (it rewrites every client address to 127.0.0.1 and defeats `remoteip`
+  behind a reverse proxy); `APACHE_REMOVEIP=true` enables it on start
 
 Downstream images replace the default site:
 

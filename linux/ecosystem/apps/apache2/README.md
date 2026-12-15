@@ -59,6 +59,7 @@ services:
     restart: unless-stopped
     environment:
       - FIX_WWW_DATA=false   # true: chown -R www-data:www-data /var/www on start
+      - APACHE_REMOVEIP=false   # true: mod_removeip on (every client IP becomes 127.0.0.1)
     ports:
       - "80:80"
     volumes:

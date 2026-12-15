@@ -51,6 +51,11 @@ RUN apt-get update && \
       dav \
       dav_fs \
       alias && \
+    # libapache2-mod-removeip enables itself on install and rewrites every client
+    # address to 127.0.0.1, which defeats remoteip behind a reverse proxy (all
+    # clients share one IP for brute-force throttling and logs). Off by default;
+    # APACHE_REMOVEIP=true turns it back on at start (docker-entrypoint.sh).
+    a2dismod -f removeip && \
     ln -sf /etc/ssl/dhparam.pem /etc/apache2/dhparam.pem && \
     php-dismod \
       xdebug \
@@ -117,6 +122,8 @@ RUN set -eu; \
     echo "--- apache2 ---"; \
     apachectl -M 2>/dev/null | grep -q 'proxy_fcgi_module' \
       || { echo "FATAL: proxy_fcgi is not enabled" >&2; exit 1; }; \
+    ! apachectl -M 2>/dev/null | grep -q 'removeip_module' \
+      || { echo "FATAL: removeip is enabled by default (it hides client IPs from remoteip)" >&2; exit 1; }; \
     apachectl -v; \
     supervisord -v; \
     echo "OK: Apache2 + PHP ${PHP_FULL_VERSION} (fpm)"

@@ -30,6 +30,21 @@ case "${FIX_WWW_DATA}" in
     ;;
 esac
 
+# mod_removeip is off in the image (it rewrites every client address to 127.0.0.1)
+case "${APACHE_REMOVEIP}" in
+  "true")
+    echo "[apache2] env APACHE_REMOVEIP=true: enabling mod_removeip (client IPs become 127.0.0.1)"
+    a2enmod -q removeip
+    ;;
+  ""|"false")
+    a2dismod -q -f removeip > /dev/null 2>&1 || true
+    ;;
+  *)
+    echo "[apache2] env APACHE_REMOVEIP is set to an invalid value (true|false). Leaving mod_removeip off."
+    a2dismod -q -f removeip > /dev/null 2>&1 || true
+    ;;
+esac
+
 if [ -f /etc/apache2/envvars ]; then
   source /etc/apache2/envvars
 else
