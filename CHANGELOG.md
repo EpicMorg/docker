@@ -2,7 +2,7 @@
 
 ## 2026
 * `oct` — next (unreleased)
-  * `java/jdk*` (8-27): Maven from Maven Central with the Apache CDN (`dlcdn.apache.org`) as a second aria2c source - Central answered 429 to parallel CI jobs; sha256 unchanged.
+  * `java/jdk*` (8-27), `github|gitlab/runner/{atlassian,android}-sdk`, `vscode-server/android`: Maven from Maven Central with the Apache CDN (`dlcdn.apache.org`) as a second aria2c source - Central answered 429 to parallel CI jobs; the runners and vscode-server now check `MAVEN_SHA256` too.
   * `debian` trixie / sid / `astra` 1.7 / 1.8 `develop`: zlib from two mirrors (`zlib.net`, GitHub release) with a pinned sha256 - zlib.net answered 415 to a GitHub-hosted runner.
   * `debian` sid `develop`: `yasm` is gone from sid, `nasm` instead.
   * `apache2` php5.3-8.5 (and everything built on it: nextcloud, testrail, swarm, ...): `mod_removeip` off by default - the Debian package enables itself on install and rewrote every client address to 127.0.0.1, so `remoteip` behind a reverse proxy never saw real IPs (Nextcloud brute-force throttling treated all clients as one). `APACHE_REMOVEIP=true` turns it on at start; fatal assertion that it is off in the image.
