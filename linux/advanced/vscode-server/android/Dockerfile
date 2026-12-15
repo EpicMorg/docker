@@ -60,6 +60,10 @@ ENV MAVEN_ROOT=${EMG_LOCAL_BASE_DIR}/maven/${MAVEN_VERSION}
 ENV MAVEN_PATH=${MAVEN_ROOT}/apache-maven-${MAVEN_VERSION}
 ENV MAVEN_BIN=${MAVEN_PATH}/bin
 ARG MAVEN_TEMP=/tmp/apache-maven-${MAVEN_VERSION}-bin.zip
+ARG MAVEN_SHA256=5af3b743dd8b876b5c45da33b676251e5f1687712644abb4ee519ca56e1d89ce
+# same file from the Apache CDN: aria2c takes it as an alternative (Maven Central answers 429 to
+# parallel CI jobs at times), sha256 still decides
+ARG MAVEN_MIRROR_LINK=https://dlcdn.apache.org/maven/maven-3/${MAVEN_VERSION}/binaries/apache-maven-${MAVEN_VERSION}-bin.zip
 
 ENV GRADLE_VERSION=8.14
 ENV GRADLE_LINK=https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-all.zip
@@ -94,7 +98,8 @@ ENV M2_HOME=${MAVEN_ROOT}
 RUN set -eux; \
     aria2c --conf-path=/usr/local/share/epicmorg/aria2/config/aria2.conf \
         --user-agent="$(shuf -n 1 /usr/local/share/epicmorg/user-agents/user-agents.txt)" \
-        -d / -o ${MAVEN_TEMP} ${MAVEN_LINK} && \
+        -d / -o ${MAVEN_TEMP} ${MAVEN_LINK} ${MAVEN_MIRROR_LINK} && \
+    echo "${MAVEN_SHA256}  ${MAVEN_TEMP}" | sha256sum -c - && \
     7zz x ${MAVEN_TEMP} -o${MAVEN_ROOT}
 RUN chmod +x -R ${MAVEN_BIN}
 RUN mvn -v

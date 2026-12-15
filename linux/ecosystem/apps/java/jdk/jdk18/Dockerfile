@@ -61,6 +61,9 @@ RUN update-ca-certificates --fresh && \
 ##################################################################
 ENV MAVEN_VERSION=3.9.16
 ENV MAVEN_LINK=https://repo1.maven.org/maven2/org/apache/maven/apache-maven/${MAVEN_VERSION}/apache-maven-${MAVEN_VERSION}-bin.zip
+# same file from the Apache CDN: aria2c takes it as an alternative (Maven Central answers 429 to
+# parallel CI jobs at times), sha256 still decides
+ARG MAVEN_MIRROR_LINK=https://dlcdn.apache.org/maven/maven-3/${MAVEN_VERSION}/binaries/apache-maven-${MAVEN_VERSION}-bin.zip
 ENV MAVEN_ROOT=${EMG_LOCAL_BASE_DIR}/maven/${MAVEN_VERSION}
 ENV MAVEN_PATH=${MAVEN_ROOT}/apache-maven-${MAVEN_VERSION}
 ENV MAVEN_BIN=${MAVEN_PATH}/bin
@@ -106,7 +109,7 @@ RUN set -eux; \
         --conf-path="/usr/local/share/epicmorg/aria2/config/aria2.conf" \
         --user-agent="$(shuf -n 1 /usr/local/share/epicmorg/user-agents/user-agents.txt)" \
         -d /tmp \
-        "${MAVEN_LINK}" && \
+        "${MAVEN_LINK}" "${MAVEN_MIRROR_LINK}" && \
     echo "${MAVEN_SHA256}  ${MAVEN_TEMP}" | sha256sum -c - && \
     7zz x ${MAVEN_TEMP} -o${MAVEN_ROOT} && \
     rm -fv ${MAVEN_TEMP}

@@ -218,7 +218,11 @@ ENV ZLIB_DIR=${EMG_LOCAL_BASE_DIR}/zlib/${ZLIB_VERSION}
 ENV ZLIB_INC_DIR=${ZLIB_DIR}/include
 ENV ZLIB_LIB_DIR=${ZLIB_DIR}/lib
 ENV ZLIB_SRC_DIR=/usr/local/src/zlib/${ZLIB_VERSION}
+# Two mirrors of the same tarball, aria2 falls over to the second (zlib.net answered 415 to a
+# GitHub-hosted runner); sha256 pinned, as aria2 does not check certificates.
 ARG ZLIB_DOWNLOAD_URL=https://zlib.net/fossils/zlib-${ZLIB_VERSION}.tar.gz
+ARG ZLIB_MIRROR_URL=https://github.com/madler/zlib/releases/download/v${ZLIB_VERSION}/zlib-${ZLIB_VERSION}.tar.gz
+ARG ZLIB_SHA256=9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23
 ARG ZLIB_TEMP=/tmp/zlib-${ZLIB_VERSION}.tar.gz
 ARG ZLIB_TEMP_SRC=/tmp/zlib-${ZLIB_VERSION}
 
@@ -1067,8 +1071,9 @@ RUN set -eux; \
     aria2c \
         --conf-path="/usr/local/share/epicmorg/aria2/config/aria2.conf" \
         --user-agent="$(shuf -n 1 /usr/local/share/epicmorg/user-agents/user-agents.txt)" \
-        -d /tmp \
-        "${ZLIB_DOWNLOAD_URL}" && \
+        -d /tmp -o "$(basename "${ZLIB_TEMP}")" \
+        "${ZLIB_DOWNLOAD_URL}" "${ZLIB_MIRROR_URL}" && \
+    echo "${ZLIB_SHA256}  ${ZLIB_TEMP}" | sha256sum -c - && \
     tar -xzf ${ZLIB_TEMP} --directory /tmp && \
     cp -rfv ${ZLIB_TEMP_SRC}/* ${ZLIB_SRC_DIR} && \
     ln -sf ${ZLIB_SRC_DIR}  ${ZLIB_DIR}/src && \
