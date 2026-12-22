@@ -151,7 +151,7 @@ RUN set -eu; \
     chown -R redis:root "$t"; \
     REDIS_DATA_DIR="$t/data" REDIS_PASSWORD=smoke REDIS_PORT_NUMBER="$p" \
       REDIS_TLS_ENABLED=yes REDIS_TLS_PORT_NUMBER="$tp" REDIS_TLS_CERT_FILE="$t/c.pem" REDIS_TLS_KEY_FILE="$t/k.pem" REDIS_TLS_CA_FILE="$t/c.pem" \
-      REDIS_TLS_AUTH_CLIENTS=no REDIS_DISABLE_COMMANDS=FLUSHALL \
+      REDIS_TLS_AUTH_CLIENTS=no REDIS_DISABLE_COMMANDS=FLUSHALL REDIS_RDB_POLICY="3600#1 300#100 60#10000" \
       docker-entrypoint.sh > "$t/log" 2>&1 & \
     pid=$!; \
     for i in $(seq 1 50); do REDISCLI_AUTH=smoke redis-cli -p "$p" ping 2>/dev/null | grep -q PONG && break; sleep 0.2; done; \
@@ -160,6 +160,7 @@ RUN set -eu; \
     redis-cli -p "$p" set k v | grep -qx OK; \
     redis-cli -p "$tp" --tls --cacert "$t/c.pem" get k | grep -qx v || { echo "FATAL: TLS port does not answer" >&2; cat "$t/log" >&2; exit 1; }; \
     redis-cli -p "$p" config get appendonly | tail -1 | grep -qx yes || { echo "FATAL: AOF is off" >&2; exit 1; }; \
+    redis-cli -p "$p" config get save | tail -1 | grep -qx '3600 1 300 100 60 10000' || { echo "FATAL: REDIS_RDB_POLICY not applied in full" >&2; redis-cli -p "$p" config get save >&2; exit 1; }; \
     redis-cli -p "$p" flushall 2>&1 | grep -qi 'unknown command' || { echo "FATAL: REDIS_DISABLE_COMMANDS ignored" >&2; exit 1; }; \
     env -u REDISCLI_AUTH redis-cli -p "$p" get k 2>&1 | grep -q NOAUTH || { echo "FATAL: no password required" >&2; exit 1; }; \
     [ "$(stat -c %U "$t/data")" = redis ] || { echo "FATAL: data dir not owned by redis" >&2; exit 1; }; \

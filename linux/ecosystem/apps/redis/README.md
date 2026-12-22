@@ -38,7 +38,7 @@ As in `bitnami/redis`. Every start renders `/run/redis/redis.conf` (mode `0600`)
 | `ALLOW_EMPTY_PASSWORD` | `no` | `yes` = start without a password (development only); otherwise no password = fatal |
 | `REDIS_PORT_NUMBER` | `6379` | `port` |
 | `REDIS_AOF_ENABLED` | `yes` | `appendonly` |
-| `REDIS_RDB_POLICY` | _(none)_ | `save` points, e.g. `900#1 300#10` |
+| `REDIS_RDB_POLICY` | _(none)_ | `save` points, e.g. `900#1 300#10`; the base config's `save` lines are dropped, so no policy = no RDB snapshots |
 | `REDIS_RDB_POLICY_DISABLED` | `no` | `yes` = no RDB snapshots even with a policy |
 | `REDIS_ALLOW_REMOTE_CONNECTIONS` | `yes` | `bind 0.0.0.0`, `protected-mode no`; `no` keeps the base config's localhost bind |
 | `REDIS_DISABLE_COMMANDS` | _(none)_ | comma list, e.g. `FLUSHDB,FLUSHALL` (`rename-command X ""`) |
@@ -59,6 +59,10 @@ Config files, ours or bitnami's paths: base config `/etc/redis/redis.conf` or
 `/opt/bitnami/redis/mounted-etc/redis.conf` (else the shipped one), overrides included last from
 `/etc/redis/overrides.conf` or `/opt/bitnami/redis/mounted-etc/overrides.conf` (`REDIS_OVERRIDES_FILE`).
 Not covered: bitnami's sentinel / cluster images.
+
+A base config taken from a distro package (e.g. Debian's `/etc/redis/redis.conf`) needs `dir`, `logfile`,
+`pidfile`, `unixsocket` and `daemonize` commented out: they apply while the include is read, before the
+rendered values, so e.g. `dir /var/lib/redis` stops redis at start ("Can't chdir").
 
 `library/redis` style works too: `command: redis-server --requirepass ...` (arguments after `redis-server` go to it;
 `--requirepass` / `--aclfile` / `--user` count as a password). Unlike `library/redis`, no password at all needs

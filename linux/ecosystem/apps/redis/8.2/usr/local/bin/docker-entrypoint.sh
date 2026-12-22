@@ -130,10 +130,15 @@ conf=/run/redis/redis.conf
             echo "port $REDIS_PORT_NUMBER"
         fi
         if is_yes "$REDIS_AOF_ENABLED"; then echo "appendonly yes"; else echo "appendonly no"; fi
-        # `save` lines add up: reset whatever the base config has first
+        # drop whatever `save` points the base config has first
         echo 'save ""'
-        if ! is_yes "$REDIS_RDB_POLICY_DISABLED"; then
-            for p in $REDIS_RDB_POLICY; do echo "save ${p//#/ }"; done
+        if ! is_yes "$REDIS_RDB_POLICY_DISABLED" && [ -n "$REDIS_RDB_POLICY" ]; then
+            # 7.x+: after an `include` every `save` line replaces the previous one (only the last
+            # point would survive), so all points go on one line; 6.x takes one point per line
+            case "${EMG_REDIS_VERSION:-}" in
+                6.*) for p in $REDIS_RDB_POLICY; do echo "save ${p//#/ }"; done ;;
+                *) echo "save $(echo ${REDIS_RDB_POLICY//#/ })" ;;
+            esac
         fi
         [ -n "$REDIS_IO_THREADS" ] && echo "io-threads $REDIS_IO_THREADS"
         [ -n "$REDIS_IO_THREADS_DO_READS" ] && echo "io-threads-do-reads $REDIS_IO_THREADS_DO_READS"
