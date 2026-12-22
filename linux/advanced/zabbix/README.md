@@ -32,6 +32,8 @@ On top of the upstream image:
   `iperf` / `iperf3`, `iftop`, `iotop`, `htop`, `lsof`, `procps`, `smbclient`, `lynx`, `mc`, `nano`,
   `tmux`, `dos2unix`, `logrotate`, `acl`, `openssl`, `php-cli` + `php-curl` (for PHP-based external
   checks and alert scripts);
+* **`govc`** (VMware vSphere CLI, pinned + sha256) in the 8.0 `server-*` and `proxy-*` images - for VMware
+  external scripts (e.g. ESXi data via `govc host.esxcli`, parsed with `jq`);
 * **sudo for `nmap`**: the `zabbix` user may run `/usr/bin/nmap` via `sudo` without a password
   (`/etc/sudoers.d/zabbix`) - for scans that need raw sockets;
 * **locales** `en_US`, `en_GB`, `ru_RU`, `ru_UA` (UTF-8 plus legacy 8-bit charsets), `uk_UA`, `de_DE`, `fr_FR` (UTF-8) and `console-cyrillic`; `LANG=C.UTF-8` by default (upstream runs in POSIX), override with `-e LANG=...`;

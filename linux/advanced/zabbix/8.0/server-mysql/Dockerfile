@@ -92,6 +92,26 @@ RUN apt-get update -y && \
 RUN echo "zabbix ALL=(ALL) NOPASSWD: /usr/bin/nmap" > /etc/sudoers.d/zabbix
 
 ##################################################################
+#                   govc (VMware vSphere CLI)
+##################################################################
+# for VMware externalscripts (e.g. ESXi SMART via `govc host.esxcli`, parsed with jq);
+# not packaged for Ubuntu. curl, not aria2c: these images are upstream Ubuntu, curl is already
+# there; the sha256 pin is from the release checksums.txt
+ARG GOVC_VERSION=0.56.2
+ARG GOVC_SHA256=12889f30e42e868487041f6628e9789606c80e13a194fb37c099abffc92d5a59
+RUN set -eu; \
+    t="$(mktemp -d)"; \
+    curl -fsSL --retry 5 --retry-all-errors -o "$t/govc.tar.gz" \
+      "https://github.com/vmware/govmomi/releases/download/v${GOVC_VERSION}/govc_Linux_x86_64.tar.gz"; \
+    echo "${GOVC_SHA256}  $t/govc.tar.gz" | sha256sum -c -; \
+    tar -xzf "$t/govc.tar.gz" -C /usr/local/bin govc; \
+    chown root:root /usr/local/bin/govc; \
+    chmod 0755 /usr/local/bin/govc; \
+    rm -rf "$t"; \
+    govc version | grep -q "${GOVC_VERSION}" || { echo "FATAL: govc is not ${GOVC_VERSION}" >&2; govc version >&2; exit 1; }; \
+    jq --version
+
+##################################################################
 #                   locales
 ##################################################################
 # locales' postinst does not regenerate an already generated set: build our locale.gen explicitly

@@ -2,6 +2,7 @@
 
 ## 2026
 * `oct` — next (unreleased)
+  * `zabbix` 8.0 `server-pgsql` / `server-mysql` / `proxy-mysql` / `proxy-sqlite3`: `govc` 0.56.2 (VMware vSphere CLI, sha256-pinned, fatal version check) in `/usr/local/bin` for VMware external scripts; `jq` was already there. About +50 MB per image. Suggested by the private project's fork.
   * `redis` 6.2-8.10: `REDIS_RDB_POLICY` kept only the last point on 7.x+ (after an `include` every `save` line replaces the previous one, so `3600#1 300#100 60#10000` became `60 10000`); 7.x+ now gets one `save` line with all points, 6.2 keeps one line per point. Smoke test asserts the full policy; README: the base config's `save` lines are dropped, and `dir`/`logfile`/`pidfile`/`unixsocket`/`daemonize` must be commented out of a distro base config.
   * `java/jdk*` (8-27), `github|gitlab/runner/{atlassian,android}-sdk`, `vscode-server/android`: Maven from Maven Central with the Apache CDN (`dlcdn.apache.org`) as a second aria2c source - Central answered 429 to parallel CI jobs; the runners and vscode-server now check `MAVEN_SHA256` too.
   * `debian` trixie / sid / `astra` 1.7 / 1.8 `develop`: zlib from two mirrors (`zlib.net`, GitHub release) with a pinned sha256 - zlib.net answered 415 to a GitHub-hosted runner.
