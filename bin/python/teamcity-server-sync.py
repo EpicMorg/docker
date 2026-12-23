@@ -8,10 +8,10 @@ Kotlin, p4, git / git-lfs / gh, 7-Zip, CAs). The JDK major per release follows
 what JetBrains ships in that tag (JDK below); a new release gets the newest
 major of the table unless --jdk is given.
 
-Every folder holds the same generated Dockerfile (DOCKERFILE below) and the
-compose file; Makefile is copied from the agent's minimal leaf on creation.
+Every folder holds the same generated Dockerfile (DOCKERFILE below; releases
+before 2020.2.1 have fewer start-up scripts, SCRIPTS) and the compose file; Makefile is copied from the agent's minimal leaf on creation.
 
-Usage: bin/python/teamcity-server-sync.py [--dry-run] [--add 2026.3 [--jdk 21]]
+Usage: bin/python/teamcity-server-sync.py [--dry-run] [--add 2026.3[,2026.3.1...] [--jdk 21]]
 """
 import os
 import re
@@ -22,7 +22,16 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 BASE = os.path.join(ROOT, 'linux', 'ecosystem', 'apps', 'teamcity', 'server')
 MAKEFILE = os.path.join(ROOT, 'linux', 'ecosystem', 'apps', 'teamcity', 'agent', 'minimal', 'Makefile')
 # JetBrains' JDK per release line (amazon-corretto in their image): first release -> major
-JDK = [('2022.04', 11), ('2023.05', 17), ('2025.03', 21)]
+JDK = [('9.1', 8), ('2020.1', 11), ('2023.05', 17), ('2025.03', 21)]
+# start-up scripts in JetBrains' image: first release that has them -> COPY sources
+SCRIPTS = [
+    ('9.1.7', ['/run-services.sh']),
+    ('2017.1.1', ['/run-server.sh', '/run-services.sh']),
+    ('2017.1.3', ['/run-server.sh', '/run-services.sh', '/welcome.sh']),
+    ('2020.2.1', ['/run-server.sh', '/run-services.sh', '/welcome.sh', '/services/']),
+]
+# keytool -cacerts is JDK 9+
+CACERTS = {8: '-keystore "${JAVA_HOME}/jre/lib/security/cacerts"'}
 
 DOCKERFILE = '''##################################################################
 #      TeamCity server {release}: JetBrains' distribution, our base
@@ -82,27 +91,26 @@ RUN set -eux; \\
     mkdir -p /opt/java /data/teamcity_server/datadir; \\
     ln -sfn "${{JAVA_HOME}}" /opt/java/openjdk
 COPY --from=upstream --chown=1000:1000 /opt/teamcity /opt/teamcity
-COPY --from=upstream /run-server.sh /run-services.sh /welcome.sh /
-COPY --from=upstream /services/ /services/
+{copy_scripts}
 RUN set -eux; \\
     chown 1000:1000 /data/teamcity_server/datadir; \\
-    chmod +x /run-server.sh /run-services.sh /welcome.sh /services/*.sh
+    chmod +x {chmod_scripts}
 
 ##################################################################
 #                       Assertions (fatal)
 ##################################################################
 RUN set -eu; \\
-    java -version 2>&1 | head -1 | grep -qE "version \\"${{TEAMCITY_JDK}}[.\\"]" \\
+    java -version 2>&1 | head -1 | grep -qE "version \\"{java_prefix}${{TEAMCITY_JDK}}[.\\"]" \\
       || {{ echo "FATAL: java is not ${{TEAMCITY_JDK}}" >&2; java -version >&2; exit 1; }}; \\
     /opt/java/openjdk/bin/java -version >/dev/null 2>&1 || {{ echo "FATAL: /opt/java/openjdk" >&2; exit 1; }}; \\
     test -x /opt/teamcity/bin/teamcity-server.sh || {{ echo "FATAL: no TeamCity distribution" >&2; exit 1; }}; \\
-    test -x /run-services.sh && test -x /run-server.sh || {{ echo "FATAL: no start-up scripts" >&2; exit 1; }}; \\
+    {test_scripts} || {{ echo "FATAL: no start-up scripts" >&2; exit 1; }}; \\
     [ "$(stat -c %u /opt/teamcity/bin)" = 1000 ] || {{ echo "FATAL: /opt/teamcity not owned by tcuser" >&2; exit 1; }}; \\
     locale -a | grep -qix 'en_US.utf8' || {{ echo "FATAL: en_US.UTF-8 locale missing" >&2; exit 1; }}; \\
     for t in p4 git git-lfs gh hg svn mvn gradle kotlinc 7zz nc; do \\
       command -v "$t" >/dev/null || {{ echo "FATAL: $t missing" >&2; exit 1; }}; \\
     done; \\
-    keytool -list -cacerts -storepass changeit | grep -qi epicmorg || {{ echo "FATAL: EpicMorg CA not in cacerts" >&2; exit 1; }}; \\
+    keytool -list {cacerts} -storepass changeit | grep -qi epicmorg || {{ echo "FATAL: EpicMorg CA not in cacerts" >&2; exit 1; }}; \\
     ls /opt/teamcity/BUILD_* 2>/dev/null || true; \\
     java -version 2>&1 | head -1; p4 -V | tail -1; git --version
 
@@ -123,6 +131,25 @@ def jdk_for(release):
     return out
 
 
+def version_key(release):
+    return [int(x) for x in release.split('.')]
+
+
+def dockerfile(release, jdk):
+    scripts = SCRIPTS[-1][1]
+    if release != 'latest':
+        scripts = [src for first, src in SCRIPTS if version_key(release) >= version_key(first)][-1]
+    files = [f for f in scripts if not f.endswith('/')]
+    dirs = [d for d in scripts if d.endswith('/')]
+    copy = ['COPY --from=upstream %s /' % ' '.join(files)] + ['COPY --from=upstream %s %s' % (d, d) for d in dirs]
+    return DOCKERFILE.format(
+        release=release, jdk=jdk, copy_scripts='\n'.join(copy),
+        chmod_scripts=' '.join(files + [d + '*.sh' for d in dirs]),
+        test_scripts=' && '.join('test -x ' + f for f in ('/run-services.sh', '/run-server.sh') if f in files),
+        java_prefix='1.' if jdk <= 8 else '',  # java 8 reports "1.8.0_x"
+        cacerts=CACERTS.get(jdk, '-cacerts'))
+
+
 def compose(release):
     out = ['services:', '  app:', '    image: "epicmorg/teamcity-server:%s"' % release, '    build:',
            '      context: .', '    x-squash: false', '    x-mirrors:']
@@ -135,10 +162,10 @@ def main():
     argv = [a for a in sys.argv[1:] if a != '--dry-run']
     args = dict(zip(argv[::2], argv[1::2]))
     releases = sorted(d for d in os.listdir(BASE) if os.path.isfile(os.path.join(BASE, d, 'Dockerfile')))
-    if '--add' in args and args['--add'] not in releases:
-        releases.append(args['--add'])
+    added = args.get('--add', '').split(',') if args.get('--add') else []
+    releases += [r for r in added if r not in releases]
     for rel in releases:
-        jdk = int(args['--jdk']) if args.get('--add') == rel and '--jdk' in args else jdk_for(rel)
+        jdk = int(args['--jdk']) if rel in added and '--jdk' in args else jdk_for(rel)
         leaf = os.path.join(BASE, rel)
         print('%-10s jdk %s%s' % (rel, jdk, '' if os.path.isdir(leaf) else '  (new)'))
         if dry:
@@ -146,7 +173,7 @@ def main():
         os.makedirs(leaf, exist_ok=True)
         if not os.path.isfile(os.path.join(leaf, 'Makefile')):
             shutil.copy(MAKEFILE, leaf)
-        open(os.path.join(leaf, 'Dockerfile'), 'w').write(DOCKERFILE.format(release=rel, jdk=jdk))
+        open(os.path.join(leaf, 'Dockerfile'), 'w').write(dockerfile(rel, jdk))
         open(os.path.join(leaf, 'docker-compose.yml'), 'w').write(compose(rel))
 
 

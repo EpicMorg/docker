@@ -1,6 +1,8 @@
 # TeamCity server images: FROM epicmorg/jdk:<N> + COPY --from jetbrains/teamcity-server:<release>.
 # Own workflow and cron (JetBrains' tags move often) -- not part of the build chain; it also runs
 # after "Chain 30 - Runtimes" so a rebuilt jdk reaches the servers.
+# The cron builds latest + the newest patch of every release line; all releases are built after
+# Chain 30 (weekly) and on a manual run.
 name: Apps - TeamCity Server
 
 on:
@@ -36,7 +38,7 @@ jobs:
       run: |
         # assignment first, so a failing discovery fails the step (echo "$(...)" would not)
         emit() { local v; v=$(python3 bin/python/leaves.py "${@:2}"); echo "$1=$v" | tee -a "$GITHUB_OUTPUT"; }
-        emit server flat linux/ecosystem/apps/teamcity/server --min 1 --max 1
+        emit server flat linux/ecosystem/apps/teamcity/server --min 1 --max 1 ${{ github.event_name == 'schedule' && '--newest-per-line' || '' }}
 
   server:
     name: ${{ matrix.leaf.name }}
