@@ -41,6 +41,11 @@ on:
         required: false
         type: string
         default: build deploy
+      wide-uids:
+        description: Map container uids up to ~5M (upstream images with files owned by a huge uid).
+        required: false
+        type: boolean
+        default: false
     secrets:
       DOCKER_SERVER_LOGIN:
         required: false
@@ -137,6 +142,14 @@ jobs:
           echo "$REG_PASS" | docker login -u "$REG_USER" --password-stdin ghcr.io
           # base images are pulled from ghcr.io (ADR-061): authenticated pulls
           echo "$REG_PASS" | buildah login -u "$REG_USER" --password-stdin ghcr.io
+
+    # Rootless buildah maps 65536 uids by default; a layer with a file owned by a higher uid does not
+    # unpack ("potentially insufficient UIDs or GIDs available in user namespace"). Before any buildah run.
+    - name: Widen the uid / gid map
+      if: inputs.wide-uids
+      run: |
+        sudo usermod --add-subuids 1000000-5999999 --add-subgids 1000000-5999999 "$(id -un)"
+        grep "^$(id -un):" /etc/subuid /etc/subgid
 
     # Rootless buildah runs RUN steps with --network=host: `nginx -t` in the assertions binds :80,
     # which the unprivileged runner user may not do by default (bind() ... 13: Permission denied).

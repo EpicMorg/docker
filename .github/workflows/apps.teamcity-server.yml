@@ -7,6 +7,11 @@ name: Apps - TeamCity Server
 
 on:
   workflow_dispatch:
+    inputs:
+      include:
+        description: 'Only leaves matching this regex, e.g. server/2020\.2(\.\d+)?$ (empty = all)'
+        required: false
+        type: string
   schedule:
     - cron: '0 8 * * 2,4,6'   # Tue/Thu/Sat 08:00 UTC
   workflow_run:
@@ -35,10 +40,12 @@ jobs:
           bin/python
           linux/ecosystem/apps/teamcity/server
     - id: list
+      env:
+        INCLUDE: ${{ inputs.include }}
       run: |
         # assignment first, so a failing discovery fails the step (echo "$(...)" would not)
         emit() { local v; v=$(python3 bin/python/leaves.py "${@:2}"); echo "$1=$v" | tee -a "$GITHUB_OUTPUT"; }
-        emit server flat linux/ecosystem/apps/teamcity/server --min 1 --max 1 ${{ github.event_name == 'schedule' && '--newest-per-line' || '' }}
+        emit server flat linux/ecosystem/apps/teamcity/server --min 1 --max 1 ${{ github.event_name == 'schedule' && '--newest-per-line' || '' }} ${INCLUDE:+--include "$INCLUDE"}
 
   server:
     name: ${{ matrix.leaf.name }}
@@ -53,3 +60,5 @@ jobs:
     with:
       paths: ${{ matrix.leaf.paths }}
       free-disk: true
+      # JetBrains' 2020.2 - 2020.2.2 images: JDK files owned by uid 3175151
+      wide-uids: true
