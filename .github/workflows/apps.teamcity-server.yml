@@ -60,5 +60,5 @@ jobs:
     with:
       paths: ${{ matrix.leaf.paths }}
       free-disk: true
-      # JetBrains' 2020.2 - 2020.2.2 images: JDK files owned by uid 3175151
+      # JetBrains' 2020.2 - 2020.2.4 images: JDK files owned by uid 3175151
       wide-uids: true

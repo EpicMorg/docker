@@ -2,7 +2,7 @@
 
 ## 2026
 * `oct` — next (unreleased)
-  * CI: `_build-leaf` input `wide-uids` (more subuids for rootless buildah), on for `teamcity-server` - JetBrains' 2020.2 - 2020.2.2 images hold files of uid 3175151 and did not unpack; `Apps - TeamCity Server` by hand takes an `include` regex.
+  * CI: `_build-leaf` input `wide-uids` (more subuids for rootless buildah), on for `teamcity-server` - JetBrains' 2020.2 - 2020.2.4 images hold files of uid 3175151 and did not unpack; `Apps - TeamCity Server` by hand takes an `include` regex.
   * `teamcity-server`: every release JetBrains publishes as an image, 9.1.7 - 2026.3.1 (132 releases + `latest`; were 13). JDK 8 for 9.1.7-2019.2, 11 for 2020.1-2022.10, 17 / 21 as before. The cron (Tue/Thu/Sat) builds `latest` + the newest patch of each line (`leaves.py --newest-per-line`), all releases are built after Chain 30 or by hand.
   * `zabbix` 8.0 `server-pgsql` / `server-mysql` / `proxy-mysql` / `proxy-sqlite3`: `govc` 0.56.2 (VMware vSphere CLI, sha256-pinned, fatal version check) in `/usr/local/bin` for VMware external scripts; `jq` was already there. About +50 MB per image. Suggested by the private project's fork.
   * `redis` 6.2-8.10: `REDIS_RDB_POLICY` kept only the last point on 7.x+ (after an `include` every `save` line replaces the previous one, so `3600#1 300#100 60#10000` became `60 10000`); 7.x+ now gets one `save` line with all points, 6.2 keeps one line per point. Smoke test asserts the full policy; README: the base config's `save` lines are dropped, and `dir`/`logfile`/`pidfile`/`unixsocket`/`daemonize` must be commented out of a distro base config.
