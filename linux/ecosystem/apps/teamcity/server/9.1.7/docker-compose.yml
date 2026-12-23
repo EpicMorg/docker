@@ -1,0 +1,10 @@
+services:
+  app:
+    image: "epicmorg/teamcity-server:9.1.7"
+    build:
+      context: .
+    x-squash: false
+    x-mirrors:
+      - quay.io/epicmorg/teamcity-server:9.1.7
+      - ghcr.io/epicmorg/teamcity-server:9.1.7
+      - docker.io/epicmorg/teamcity-server:9.1.7

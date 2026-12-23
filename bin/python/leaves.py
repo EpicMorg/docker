@@ -14,6 +14,8 @@ to build in that order within one job.
       keys are the children of DIR/<part of the first template before '{}'>.
       Paths are the templates that exist for that key, in the given order.
 
+--newest-per-line keeps, of the leaves named <major>.<minor>[.<patch>], only the
+highest patch of every <major>.<minor>; other names (e.g. latest) all stay.
 --include/--exclude are regexes matched (re.search) against the entry name.
 Matrix entries are capped at 256 (GitHub limit) -- exceeding it is an error.
 """
@@ -83,6 +85,19 @@ def group(d, templates):
     return out
 
 
+def newest_per_line(items):
+    keep, best = [], {}
+    for i in items:
+        m = re.fullmatch(r"(\d+)\.(\d+)(?:\.\d+)*", i["name"].rsplit("/", 1)[-1])
+        if not m:
+            keep.append(i)
+            continue
+        line = (i["name"].rpartition("/")[0], int(m.group(1)), int(m.group(2)))
+        if line not in best or vkey(i["name"]) > vkey(best[line]["name"]):
+            best[line] = i
+    return keep + list(best.values())
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("mode", choices=("flat", "group"))
@@ -91,6 +106,7 @@ def main():
     ap.add_argument("--max", type=int, default=1)
     ap.add_argument("--include")
     ap.add_argument("--exclude")
+    ap.add_argument("--newest-per-line", action="store_true")
     a = ap.parse_args()
 
     if a.mode == "flat":
@@ -104,6 +120,8 @@ def main():
         items = [i for i in items if re.search(a.include, i["name"])]
     if a.exclude:
         items = [i for i in items if not re.search(a.exclude, i["name"])]
+    if a.newest_per_line:
+        items = newest_per_line(items)
     items.sort(key=lambda i: vkey(i["name"]))
 
     if len(items) > 256:
