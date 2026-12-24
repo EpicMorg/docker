@@ -1,0 +1,72 @@
+# Build and publish only the given leaf dirs, by hand - e.g. a new release of one image, without
+# running the whole chain that normally builds it.
+#
+#   gh workflow run manual.leaf.yml -f paths='linux/ecosystem/apps/enodia/2.3.0'
+#
+# Every leaf is its own job (no order between them); nothing downstream is rebuilt.
+name: Manual - Build leaves
+
+on:
+  workflow_dispatch:
+    inputs:
+      paths:
+        description: Leaf dir(s) relative to the repo root, space-separated
+        required: true
+        type: string
+      free-disk:
+        description: Free disk space first (FROM *-develop / gcc, or big images)
+        required: false
+        type: boolean
+        default: false
+
+run-name: "Manual - ${{ inputs.paths }}"
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  list:
+    name: check leaves
+    runs-on: ubuntu-24.04
+    outputs:
+      leaves: ${{ steps.list.outputs.leaves }}
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        show-progress: false
+    - id: list
+      env:
+        LEAVES: ${{ inputs.paths }}
+      run: |
+        set -euo pipefail
+        set -f
+        out=()
+        for l in $LEAVES; do
+          l="${l%/}"
+          [[ "$l" =~ ^linux/[A-Za-z0-9._/-]+$ && "$l" != *..* ]] || { echo "::error::not a leaf path: $l"; exit 1; }
+          case "$l/" in
+            linux/obsolete/*|linux/ecosystem/apps/mattermost/*) echo "::error::not built from here: $l"; exit 1 ;;
+          esac
+          for f in Dockerfile Makefile docker-compose.yml; do
+            [ -f "$l/$f" ] || { echo "::error::$l has no $f"; exit 1; }
+          done
+          out+=("$l")
+        done
+        [ "${#out[@]}" -gt 0 ] || { echo "::error::no paths given"; exit 1; }
+        echo "leaves=$(printf '%s\n' "${out[@]}" | jq -Rnc '[inputs] | unique')" | tee -a "$GITHUB_OUTPUT"
+
+  leaf:
+    name: ${{ matrix.leaf }}
+    needs: list
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        leaf: ${{ fromJSON(needs.list.outputs.leaves) }}
+    uses: ./.github/workflows/_build-leaf.yml
+    secrets: inherit
+    with:
+      paths: ${{ matrix.leaf }}
+      free-disk: ${{ inputs.free-disk }}
+      wide-uids: ${{ startsWith(matrix.leaf, 'linux/ecosystem/apps/teamcity/server/') }}
