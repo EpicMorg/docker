@@ -71,7 +71,7 @@ bind option or a config file. Users are created with `db.createUser` (2.6+) or `
 | `8.2`, `8.2.12`, `8` | [`8.2`](8.2/Dockerfile) |
 | `9.0`, `9.0.4`, `9`, `latest` | [`9.0`](9.0/Dockerfile) |
 
-Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/mongo:<tag>` on each) - same digest everywhere.
+Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/mongo:<tag>` on each) - the same image everywhere. The digest can differ between registries (layer compression): pin the one of the registry you pull from.
 <!-- readme-sync:tags:end -->
 
 ## Usage

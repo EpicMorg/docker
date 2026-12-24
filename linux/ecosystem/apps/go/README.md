@@ -28,7 +28,7 @@ so cgo has a full Debian C toolchain at hand. Also carries the
 | `1.26` | [`1.26`](1.26/Dockerfile) |
 | `1.27` | [`1.27`](1.27/Dockerfile) |
 
-Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/go:<tag>` on each) - same digest everywhere.
+Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/go:<tag>` on each) - the same image everywhere. The digest can differ between registries (layer compression): pin the one of the registry you pull from.
 <!-- readme-sync:tags:end -->
 
 ## Usage

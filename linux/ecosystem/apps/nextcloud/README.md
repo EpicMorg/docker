@@ -100,7 +100,7 @@ Fatal build-time checks: PHP line = the official image's, every extension it loa
 | `35` | [`pure/35`](pure/35/Dockerfile) |
 | `latest` | [`pure/latest`](pure/latest/Dockerfile) |
 
-Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/nextcloud:<tag>` on each) - same digest everywhere.
+Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/nextcloud:<tag>` on each) - the same image everywhere. The digest can differ between registries (layer compression): pin the one of the registry you pull from.
 <!-- readme-sync:tags:end -->
 
 ## Usage

@@ -68,7 +68,7 @@ the locales and the CA certificates: AI agents talk to it and it runs no externa
 | `latest` | [`latest/agent`](latest/agent/Dockerfile) |
 | `trunk` | [`trunk/agent`](trunk/agent/Dockerfile) |
 
-Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/zabbix-agent:<tag>` on each) - same digest everywhere.
+Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/zabbix-agent:<tag>` on each) - the same image everywhere. The digest can differ between registries (layer compression): pin the one of the registry you pull from.
 
 
 ### `epicmorg/zabbix-agent2`
@@ -89,7 +89,7 @@ Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/zabbix-ag
 | `latest` | [`latest/agent2`](latest/agent2/Dockerfile) |
 | `trunk` | [`trunk/agent2`](trunk/agent2/Dockerfile) |
 
-Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/zabbix-agent2:<tag>` on each) - same digest everywhere.
+Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/zabbix-agent2:<tag>` on each) - the same image everywhere. The digest can differ between registries (layer compression): pin the one of the registry you pull from.
 
 
 ### `epicmorg/zabbix-java-gateway`
@@ -112,7 +112,7 @@ Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/zabbix-ag
 | `latest` | [`latest/java-gateway`](latest/java-gateway/Dockerfile) |
 | `trunk` | [`trunk/java-gateway`](trunk/java-gateway/Dockerfile) |
 
-Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/zabbix-java-gateway:<tag>` on each) - same digest everywhere.
+Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/zabbix-java-gateway:<tag>` on each) - the same image everywhere. The digest can differ between registries (layer compression): pin the one of the registry you pull from.
 
 
 ### `epicmorg/zabbix-mcp-server`
@@ -124,7 +124,7 @@ Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/zabbix-ja
 | `latest` | [`latest/mcp-server`](latest/mcp-server/Dockerfile) |
 | `trunk` | [`trunk/mcp-server`](trunk/mcp-server/Dockerfile) |
 
-Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/zabbix-mcp-server:<tag>` on each) - same digest everywhere.
+Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/zabbix-mcp-server:<tag>` on each) - the same image everywhere. The digest can differ between registries (layer compression): pin the one of the registry you pull from.
 
 
 ### `epicmorg/zabbix-proxy-mysql`
@@ -147,7 +147,7 @@ Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/zabbix-mc
 | `latest` | [`latest/proxy-mysql`](latest/proxy-mysql/Dockerfile) |
 | `trunk` | [`trunk/proxy-mysql`](trunk/proxy-mysql/Dockerfile) |
 
-Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/zabbix-proxy-mysql:<tag>` on each) - same digest everywhere.
+Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/zabbix-proxy-mysql:<tag>` on each) - the same image everywhere. The digest can differ between registries (layer compression): pin the one of the registry you pull from.
 
 
 ### `epicmorg/zabbix-proxy-sqlite3`
@@ -170,7 +170,7 @@ Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/zabbix-pr
 | `latest` | [`latest/proxy-sqlite3`](latest/proxy-sqlite3/Dockerfile) |
 | `trunk` | [`trunk/proxy-sqlite3`](trunk/proxy-sqlite3/Dockerfile) |
 
-Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/zabbix-proxy-sqlite3:<tag>` on each) - same digest everywhere.
+Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/zabbix-proxy-sqlite3:<tag>` on each) - the same image everywhere. The digest can differ between registries (layer compression): pin the one of the registry you pull from.
 
 
 ### `epicmorg/zabbix-server-mysql`
@@ -193,7 +193,7 @@ Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/zabbix-pr
 | `latest` | [`latest/server-mysql`](latest/server-mysql/Dockerfile) |
 | `trunk` | [`trunk/server-mysql`](trunk/server-mysql/Dockerfile) |
 
-Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/zabbix-server-mysql:<tag>` on each) - same digest everywhere.
+Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/zabbix-server-mysql:<tag>` on each) - the same image everywhere. The digest can differ between registries (layer compression): pin the one of the registry you pull from.
 
 
 ### `epicmorg/zabbix-server-pgsql`
@@ -216,7 +216,7 @@ Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/zabbix-se
 | `latest` | [`latest/server-pgsql`](latest/server-pgsql/Dockerfile) |
 | `trunk` | [`trunk/server-pgsql`](trunk/server-pgsql/Dockerfile) |
 
-Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/zabbix-server-pgsql:<tag>` on each) - same digest everywhere.
+Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/zabbix-server-pgsql:<tag>` on each) - the same image everywhere. The digest can differ between registries (layer compression): pin the one of the registry you pull from.
 
 
 ### `epicmorg/zabbix-snmptraps`
@@ -239,7 +239,7 @@ Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/zabbix-se
 | `latest` | [`latest/snmptraps`](latest/snmptraps/Dockerfile) |
 | `trunk` | [`trunk/snmptraps`](trunk/snmptraps/Dockerfile) |
 
-Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/zabbix-snmptraps:<tag>` on each) - same digest everywhere.
+Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/zabbix-snmptraps:<tag>` on each) - the same image everywhere. The digest can differ between registries (layer compression): pin the one of the registry you pull from.
 
 
 ### `epicmorg/zabbix-web-apache-mysql`
@@ -262,7 +262,7 @@ Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/zabbix-sn
 | `latest` | [`latest/web-mysql`](latest/web-mysql/Dockerfile) |
 | `trunk` | [`trunk/web-mysql`](trunk/web-mysql/Dockerfile) |
 
-Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/zabbix-web-apache-mysql:<tag>` on each) - same digest everywhere.
+Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/zabbix-web-apache-mysql:<tag>` on each) - the same image everywhere. The digest can differ between registries (layer compression): pin the one of the registry you pull from.
 
 
 ### `epicmorg/zabbix-web-apache-pgsql`
@@ -285,7 +285,7 @@ Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/zabbix-we
 | `latest` | [`latest/web-pgsql`](latest/web-pgsql/Dockerfile) |
 | `trunk` | [`trunk/web-pgsql`](trunk/web-pgsql/Dockerfile) |
 
-Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/zabbix-web-apache-pgsql:<tag>` on each) - same digest everywhere.
+Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/zabbix-web-apache-pgsql:<tag>` on each) - the same image everywhere. The digest can differ between registries (layer compression): pin the one of the registry you pull from.
 <!-- readme-sync:tags:end -->
 
 ## Usage

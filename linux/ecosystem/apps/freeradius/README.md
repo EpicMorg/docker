@@ -35,7 +35,7 @@ ports: PAP Access-Accept, Access-Reject for a wrong password, Accounting-Respons
 | `3.0`, `3.0.28` | [`3.0`](3.0/Dockerfile) |
 | `3.2`, `3.2.10`, `3`, `latest` | [`3.2`](3.2/Dockerfile) |
 
-Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/freeradius:<tag>` on each) - same digest everywhere.
+Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/freeradius:<tag>` on each) - the same image everywhere. The digest can differ between registries (layer compression): pin the one of the registry you pull from.
 <!-- readme-sync:tags:end -->
 
 ## Usage

@@ -89,7 +89,7 @@ They are deliberately not named `GIT_*` - git itself reads `GIT_DIR`, `GIT_PREFI
 | `2.55` | [`2.55`](2.55/Dockerfile) |
 | `2.56`, `latest` | [`2.56`](2.56/Dockerfile) |
 
-Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/git:<tag>` on each) - same digest everywhere.
+Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/git:<tag>` on each) - the same image everywhere. The digest can differ between registries (layer compression): pin the one of the registry you pull from.
 <!-- readme-sync:tags:end -->
 
 ## Usage

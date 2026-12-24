@@ -21,7 +21,7 @@ communities and channels in one process). Built on `epicmorg/nodejs:23`.
 | ---- | ---------- |
 | `latest` | [`.`](./Dockerfile) |
 
-Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/vk2discord:<tag>` on each) - same digest everywhere.
+Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/vk2discord:<tag>` on each) - the same image everywhere. The digest can differ between registries (layer compression): pin the one of the registry you pull from.
 <!-- readme-sync:tags:end -->
 
 ## Usage

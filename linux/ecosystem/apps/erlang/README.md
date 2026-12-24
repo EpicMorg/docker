@@ -39,7 +39,7 @@ sha256 / AES-GCM work.
 | `28`, `28.5.0.8` | [`28`](28/Dockerfile) |
 | `29`, `29.1.2`, `latest` | [`29`](29/Dockerfile) |
 
-Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/erlang:<tag>` on each) - same digest everywhere.
+Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/erlang:<tag>` on each) - the same image everywhere. The digest can differ between registries (layer compression): pin the one of the registry you pull from.
 <!-- readme-sync:tags:end -->
 
 ## Notes

@@ -25,7 +25,7 @@ image recipe, rebuilt on our [`epicmorg/jdk:8`](https://github.com/EpicMorg/dock
 | ---- | ---------- |
 | `3.11` | [`.`](./Dockerfile) |
 
-Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/cassandra:<tag>` on each) - same digest everywhere.
+Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/cassandra:<tag>` on each) - the same image everywhere. The digest can differ between registries (layer compression): pin the one of the registry you pull from.
 <!-- readme-sync:tags:end -->
 
 ## Usage

@@ -58,7 +58,7 @@ Layout:
 | [`1.30`](1.30) | `1.30`, `1.30-php5.3`, `1.30-php5.4`, `1.30-php5.5`, `1.30-php5.6`, `1.30-php7.0`, `1.30-php7.1`, `1.30-php7.2`, `1.30-php7.3`, `1.30-php7.4`, `1.30-php8.0`, `1.30-php8.1`, `1.30-php8.2`, `1.30-php8.3`, `1.30-php8.4`, `1.30-php8.5`, `stable` |
 | [`1.31`](1.31) | `1.31`, `1.31-php5.3`, `1.31-php5.4`, `1.31-php5.5`, `1.31-php5.6`, `1.31-php7.0`, `1.31-php7.1`, `1.31-php7.2`, `1.31-php7.3`, `1.31-php7.4`, `1.31-php8.0`, `1.31-php8.1`, `1.31-php8.2`, `1.31-php8.3`, `1.31-php8.4`, `1.31-php8.5`, `latest`, `mainline` |
 
-Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/nginx:<tag>` on each) - same digest everywhere.
+Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/nginx:<tag>` on each) - the same image everywhere. The digest can differ between registries (layer compression): pin the one of the registry you pull from.
 <!-- readme-sync:tags:end -->
 
 ## Usage

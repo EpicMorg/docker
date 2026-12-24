@@ -48,7 +48,7 @@ codename tag (`epicmorg/debian:trixie`) is the `main` layer. There is **no
 | `sid-light` | [`sid/light`](sid/light/Dockerfile) |
 | `sid` | [`sid/main`](sid/main/Dockerfile) |
 
-Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/debian:<tag>` on each) - same digest everywhere.
+Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/debian:<tag>` on each) - the same image everywhere. The digest can differ between registries (layer compression): pin the one of the registry you pull from.
 <!-- readme-sync:tags:end -->
 
 ### Museum: Debian 6-12

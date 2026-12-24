@@ -24,7 +24,7 @@ Ports: `monerod` exposes `18080` (p2p) and `18089` (restricted RPC); `p2pool` ex
 | `latest` | [`monerod`](monerod/Dockerfile) |
 | `p2pool` | [`p2pool`](p2pool/Dockerfile) |
 
-Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/monero:<tag>` on each) - same digest everywhere.
+Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/monero:<tag>` on each) - the same image everywhere. The digest can differ between registries (layer compression): pin the one of the registry you pull from.
 <!-- readme-sync:tags:end -->
 
 ## Usage
