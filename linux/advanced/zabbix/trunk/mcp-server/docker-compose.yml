@@ -1,0 +1,10 @@
+services:
+  app:
+    image: "epicmorg/zabbix-mcp-server:trunk"
+    build:
+      context: .
+    x-squash: false
+    x-mirrors:
+      - docker.io/epicmorg/zabbix-mcp-server:trunk
+      - quay.io/epicmorg/zabbix-mcp-server:trunk
+      - ghcr.io/epicmorg/zabbix-mcp-server:trunk
