@@ -84,7 +84,7 @@ baked OpenSSL, `php -m` identical to the php image) and the node agents fail the
 | `php8.4` | [`php84`](php84/Dockerfile) |
 | `php8.5` | [`php85`](php85/Dockerfile) |
 
-Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/teamcity-agent:<tag>` on each) - same digest everywhere.
+Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/teamcity-agent:<tag>` on each) - the same image everywhere. The digest can differ between registries (layer compression): pin the one of the registry you pull from.
 <!-- readme-sync:tags:end -->
 
 ## Usage

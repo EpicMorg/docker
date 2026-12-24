@@ -66,7 +66,7 @@ Everything the project installs lives under `/usr/local/share/epicmorg`.
 | `php8.3` | [`php83`](php83/Dockerfile) |
 | `php8.4` | [`php84`](php84/Dockerfile) |
 
-Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/gitlab-runner:<tag>` on each) - same digest everywhere.
+Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/gitlab-runner:<tag>` on each) - the same image everywhere. The digest can differ between registries (layer compression): pin the one of the registry you pull from.
 <!-- readme-sync:tags:end -->
 
 ## Usage

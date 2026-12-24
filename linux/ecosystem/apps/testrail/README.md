@@ -139,7 +139,7 @@ Each version directory has its own README with the exact contents.
 | [`9.0.0.1091`](9.0.0.1091) | `9.0.0.1091`, `auth-ad-9.0.0.1091`, `auth-ldap-9.0.0.1091` |
 | [`9.1.0.1025`](9.1.0.1025) | `9.1.0.1025`, `auth-ad-9.1.0.1025`, `auth-ldap-9.1.0.1025` |
 
-Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/testrail:<tag>` on each) - same digest everywhere.
+Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/testrail:<tag>` on each) - the same image everywhere. The digest can differ between registries (layer compression): pin the one of the registry you pull from.
 <!-- readme-sync:tags:end -->
 
 ## Usage

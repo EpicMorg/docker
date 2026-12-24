@@ -90,7 +90,7 @@ any other command (`mysql`, `mysqldump`, `bash`) runs as is. A mounted `/bitnami
 | `9.7`, `9.7.4`, `9`, `lts` | [`9.7`](9.7/Dockerfile) |
 | `26.10`, `26.10.0`, `26`, `innovation`, `latest` | [`26.10`](26.10/Dockerfile) |
 
-Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/mysql:<tag>` on each) - same digest everywhere.
+Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/mysql:<tag>` on each) - the same image everywhere. The digest can differ between registries (layer compression): pin the one of the registry you pull from.
 <!-- readme-sync:tags:end -->
 
 ## Usage

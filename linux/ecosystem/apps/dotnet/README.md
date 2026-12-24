@@ -36,7 +36,7 @@ One channel per tag, always the newest release of that channel at build time.
 | `preview` | [`preview`](preview/Dockerfile) |
 | `sts` | [`sts`](sts/Dockerfile) |
 
-Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/dotnet:<tag>` on each) - same digest everywhere.
+Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/dotnet:<tag>` on each) - the same image everywhere. The digest can differ between registries (layer compression): pin the one of the registry you pull from.
 <!-- readme-sync:tags:end -->
 
 ## Usage

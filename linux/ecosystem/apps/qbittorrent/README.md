@@ -70,7 +70,7 @@ The exact libtorrent patch version is part of the tag (see the table below).
 | `5.2.4`, `5.2.4-libtorrent2.0.15`, `5.2.4-libtorrent1.2.20` | [`5.2.4`](5.2.4/Dockerfile) |
 | `5.0.0beta1`, `5.0.0beta1-libtorrentRC_2_0` | [`testing`](testing/Dockerfile) |
 
-Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/qbittorrent:<tag>` on each) - same digest everywhere.
+Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/qbittorrent:<tag>` on each) - the same image everywhere. The digest can differ between registries (layer compression): pin the one of the registry you pull from.
 <!-- readme-sync:tags:end -->
 
 ## Usage

@@ -29,7 +29,7 @@ Linux games and plugins against the Steam runtime.
 | `cmd` | [`cmd`](cmd/Dockerfile) |
 | `runtime-sdk`, `runtime-sdk-debug` | [`runtime-sdk`](runtime-sdk/Dockerfile) |
 
-Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/steam:<tag>` on each) - same digest everywhere.
+Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/steam:<tag>` on each) - the same image everywhere. The digest can differ between registries (layer compression): pin the one of the registry you pull from.
 <!-- readme-sync:tags:end -->
 
 ## Usage

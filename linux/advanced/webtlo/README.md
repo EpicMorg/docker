@@ -41,7 +41,7 @@ Docker Hub's pull rate limit.
 | `4.6.0` | [`4.6.0`](4.6.0/Dockerfile) |
 | `latest` | [`latest`](latest/Dockerfile) |
 
-Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/webtlo:<tag>` on each) - same digest everywhere.
+Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/webtlo:<tag>` on each) - the same image everywhere. The digest can differ between registries (layer compression): pin the one of the registry you pull from.
 <!-- readme-sync:tags:end -->
 
 ## Usage

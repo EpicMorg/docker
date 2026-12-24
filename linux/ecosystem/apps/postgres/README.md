@@ -50,7 +50,7 @@ run `CREATE EXTENSION` in your database.
 | `17` | [`17`](17/Dockerfile) |
 | `18`, `latest` | [`18`](18/Dockerfile) |
 
-Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/postgres:<tag>` on each) - same digest everywhere.
+Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/postgres:<tag>` on each) - the same image everywhere. The digest can differ between registries (layer compression): pin the one of the registry you pull from.
 <!-- readme-sync:tags:end -->
 
 ## Usage

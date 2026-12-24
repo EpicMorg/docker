@@ -69,7 +69,7 @@ has them). Edit `data/config.php` for anything else and restart.
 | `2026.3`, `2026.3.3099467` | [`2026.3`](2026.3/Dockerfile) |
 | `2026.4`, `2026.4.3138518`, `latest` | [`2026.4`](2026.4/Dockerfile) |
 
-Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/swarm:<tag>` on each) - same digest everywhere.
+Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/swarm:<tag>` on each) - the same image everywhere. The digest can differ between registries (layer compression): pin the one of the registry you pull from.
 <!-- readme-sync:tags:end -->
 
 ## Usage

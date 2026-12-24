@@ -41,7 +41,7 @@ Unlike Debian there is no bare tag: the main layer is `<ver>-main`. There is no
 | `1.8-main` | [`1.8-alse/main`](1.8-alse/main/Dockerfile) |
 | `1.8-rootfs` | [`1.8-alse/rootfs`](1.8-alse/rootfs/Dockerfile) |
 
-Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/astralinux:<tag>` on each) - same digest everywhere.
+Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/astralinux:<tag>` on each) - the same image everywhere. The digest can differ between registries (layer compression): pin the one of the registry you pull from.
 <!-- readme-sync:tags:end -->
 
 ## Usage

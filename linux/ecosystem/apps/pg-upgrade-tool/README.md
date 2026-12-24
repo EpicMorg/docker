@@ -92,7 +92,7 @@ docker exec -d postgres-16 vacuumdb --all --analyze-in-stages -U postgres
 | ---- | ---------- |
 | `latest` | [`.`](./Dockerfile) |
 
-Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/pg-upgrade-tool:<tag>` on each) - same digest everywhere.
+Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/pg-upgrade-tool:<tag>` on each) - the same image everywhere. The digest can differ between registries (layer compression): pin the one of the registry you pull from.
 <!-- readme-sync:tags:end -->
 
 ## Links

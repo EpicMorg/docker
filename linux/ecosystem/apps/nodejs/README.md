@@ -53,7 +53,7 @@ one major version per tag - from the museum `0.12` to the current `26`.
 | `25` | [`node25`](node25/Dockerfile) |
 | `26` | [`node26`](node26/Dockerfile) |
 
-Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/nodejs:<tag>` on each) - same digest everywhere.
+Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/nodejs:<tag>` on each) - the same image everywhere. The digest can differ between registries (layer compression): pin the one of the registry you pull from.
 <!-- readme-sync:tags:end -->
 
 ## Usage

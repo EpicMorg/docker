@@ -89,7 +89,7 @@ downloads and `RABBITMQ_CLUSTER_REBALANCE`.
 | `4.3`, `4.3.7`, `4.3-management`, `4.3.7-management` | [`4.3`](4.3/Dockerfile) |
 | `4.4`, `4.4.0`, `4.4-management`, `4.4.0-management`, `4`, `4-management`, `latest`, `management` | [`4.4`](4.4/Dockerfile) |
 
-Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/rabbitmq:<tag>` on each) - same digest everywhere.
+Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/rabbitmq:<tag>` on each) - the same image everywhere. The digest can differ between registries (layer compression): pin the one of the registry you pull from.
 <!-- readme-sync:tags:end -->
 
 ## Usage

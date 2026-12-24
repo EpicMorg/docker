@@ -18,7 +18,7 @@ on `epicmorg/jdk:8`. The vendor zip is downloaded from supermicro.com at build t
 | ---- | ---------- |
 | `3.0.0.0-0-vcenter` | [`.`](./Dockerfile) |
 
-Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/supermicro-management-plugin:<tag>` on each) - same digest everywhere.
+Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/supermicro-management-plugin:<tag>` on each) - the same image everywhere. The digest can differ between registries (layer compression): pin the one of the registry you pull from.
 <!-- readme-sync:tags:end -->
 
 ## Usage

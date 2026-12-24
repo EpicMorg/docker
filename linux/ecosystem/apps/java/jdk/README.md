@@ -47,7 +47,7 @@ TeamCity agents and Atlassian images.
 | `26` | [`jdk26`](jdk26/Dockerfile) |
 | `27` | [`jdk27`](jdk27/Dockerfile) |
 
-Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/jdk:<tag>` on each) - same digest everywhere.
+Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/jdk:<tag>` on each) - the same image everywhere. The digest can differ between registries (layer compression): pin the one of the registry you pull from.
 <!-- readme-sync:tags:end -->
 
 ## Usage

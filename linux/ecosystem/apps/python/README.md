@@ -89,5 +89,5 @@ Only supported versions will be automaticly updated at CI.
 | `3.16` | [`3.16`](3.16/Dockerfile) |
 | `dev` | [`dev`](dev/Dockerfile) |
 
-Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/python:<tag>` on each) - same digest everywhere.
+Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/python:<tag>` on each) - the same image everywhere. The digest can differ between registries (layer compression): pin the one of the registry you pull from.
 <!-- readme-sync:tags:end -->

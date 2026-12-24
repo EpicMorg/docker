@@ -38,7 +38,7 @@ A collection of docker images for production use. This repo contains 2 types of 
 
 * There is **no `latest` tag on base images** (`debian`, `astralinux`) — always name the release you want.
 * Tags are **floating**: images are rebuilt on a schedule (weekly) to pick up security fixes, so `epicmorg/php:8.3` today and next week are different images with the same tag.
-* Docker Hub, Quay and GHCR receive **the same artifact** — the digest is identical on all three.
+* Docker Hub, Quay and GHCR receive **the same image**, but the digest is not always identical: a registry may keep its own compressed copy of a layer (seen on images built on top of upstream ones - `zabbix-*`, `webtlo`, `vscode-server`). Take the digest from the registry you pull from.
 
 **Pin by digest for reproducible builds**
 

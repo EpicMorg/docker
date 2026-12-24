@@ -37,7 +37,7 @@ Alias tags: `latest` and `2` → `2.3.1`, `1` → the newest 1.x; `1.0.0-0` is a
 | `2.3.0` | [`2.3.0`](2.3.0/Dockerfile) |
 | `2.3.1`, `2`, `latest` | [`2.3.1`](2.3.1/Dockerfile) |
 
-Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/enodia:<tag>` on each) - same digest everywhere.
+Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/enodia:<tag>` on each) - the same image everywhere. The digest can differ between registries (layer compression): pin the one of the registry you pull from.
 <!-- readme-sync:tags:end -->
 
 ## Usage

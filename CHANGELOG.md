@@ -2,6 +2,7 @@
 
 ## 2026
 * `oct` — next (unreleased)
+  * READMEs: the digest of a tag can differ between docker.io / quay.io / ghcr.io (same image, other layer compression) - they said it was always the same.
   * `enodia` 2.3.1 (Keycloak probe: `client-credentials`); `:2` and `:latest` move from 2.3.0 to 2.3.1.
   * CI: `Manual - Build leaves` (`manual.leaf.yml`) - builds and publishes only the given leaf dirs.
   * `enodia` 2.3.0; `:2` and `:latest` move from 2.2.1 to 2.3.0; README: the new optional `--state` file needs a writable directory mount.

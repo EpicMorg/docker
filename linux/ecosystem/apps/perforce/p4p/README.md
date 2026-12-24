@@ -39,7 +39,7 @@ on Debian 13 `trixie`, runs `p4p` under `tini` and caches file content in front 
 | `r25.2` | [`r25.2`](r25.2/Dockerfile) |
 | `r26.1` | [`r26.1`](r26.1/Dockerfile) |
 
-Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/p4p:<tag>` on each) - same digest everywhere.
+Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/p4p:<tag>` on each) - the same image everywhere. The digest can differ between registries (layer compression): pin the one of the registry you pull from.
 <!-- readme-sync:tags:end -->
 
 ## Usage

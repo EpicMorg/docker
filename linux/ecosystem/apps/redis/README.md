@@ -83,7 +83,7 @@ rendered values, so e.g. `dir /var/lib/redis` stops redis at start ("Can't chdir
 | `8.8`, `8.8.3` | [`8.8`](8.8/Dockerfile) |
 | `8.10`, `8.10.2`, `8`, `latest` | [`8.10`](8.10/Dockerfile) |
 
-Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/redis:<tag>` on each) - same digest everywhere.
+Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/redis:<tag>` on each) - the same image everywhere. The digest can differ between registries (layer compression): pin the one of the registry you pull from.
 <!-- readme-sync:tags:end -->
 
 ## Usage

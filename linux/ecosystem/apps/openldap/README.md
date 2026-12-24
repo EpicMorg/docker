@@ -78,7 +78,7 @@ go to `slapd`; any other command (`ldapsearch`, `slapcat`, `bash`) runs as is.
 | `2.6`, `2.6.15`, `2`, `latest` | [`2.6`](2.6/Dockerfile) |
 | `2.7`, `2.7.1` | [`2.7`](2.7/Dockerfile) |
 
-Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/openldap:<tag>` on each) - same digest everywhere.
+Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/openldap:<tag>` on each) - the same image everywhere. The digest can differ between registries (layer compression): pin the one of the registry you pull from.
 <!-- readme-sync:tags:end -->
 
 ## Usage
