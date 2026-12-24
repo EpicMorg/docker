@@ -18,6 +18,7 @@ variables are **unchanged** - this README lists only what we add.
 | `epicmorg/zabbix-agent2` | `zabbix/zabbix-agent2` | Zabbix agent 2 (no `3.0` / `4.0` tags) |
 | `epicmorg/zabbix-java-gateway` | `zabbix/zabbix-java-gateway` | Java gateway (JMX monitoring) |
 | `epicmorg/zabbix-snmptraps` | `zabbix/zabbix-snmptraps` | SNMP traps receiver |
+| `epicmorg/zabbix-mcp-server` | `zabbix/zabbix-mcp-server` | MCP server: Zabbix API for AI agents (`8.0`, `latest`, `trunk` only) |
 
 Version tags follow the upstream release lines (`3.0` ... `8.0`); `latest` follows upstream
 `ubuntu-latest`, `trunk` follows upstream `ubuntu-trunk` (development builds).
@@ -39,6 +40,10 @@ On top of the upstream image:
 * **locales** `en_US`, `en_GB`, `ru_RU`, `ru_UA` (UTF-8 plus legacy 8-bit charsets), `uk_UA`, `de_DE`, `fr_FR` (UTF-8) and `console-cyrillic`; `LANG=C.UTF-8` by default (upstream runs in POSIX), override with `-e LANG=...`;
 * **extra CA certificates** in the system trust store: EpicMorg root / intermediate CAs and the
   Russian Trusted Root / Sub CAs.
+
+`zabbix-mcp-server` gets a short tool list only (`curl`, `wget`, `jq`, `iputils-ping`, `nano`, `openssl`, `procps`),
+the locales and the CA certificates: AI agents talk to it and it runs no external scripts, so there is no `nmap`,
+`sudo`, PHP or `govc` in it.
 
 ## Tags
 
@@ -108,6 +113,18 @@ Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/zabbix-ag
 | `trunk` | [`trunk/java-gateway`](trunk/java-gateway/Dockerfile) |
 
 Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/zabbix-java-gateway:<tag>` on each) - same digest everywhere.
+
+
+### `epicmorg/zabbix-mcp-server`
+
+
+| Tags | Dockerfile |
+| ---- | ---------- |
+| `8.0` | [`8.0/mcp-server`](8.0/mcp-server/Dockerfile) |
+| `latest` | [`latest/mcp-server`](latest/mcp-server/Dockerfile) |
+| `trunk` | [`trunk/mcp-server`](trunk/mcp-server/Dockerfile) |
+
+Every tag is pushed to `docker.io`, `quay.io` and `ghcr.io` (`epicmorg/zabbix-mcp-server:<tag>` on each) - same digest everywhere.
 
 
 ### `epicmorg/zabbix-proxy-mysql`
@@ -306,6 +323,41 @@ services:
 For the full list of environment variables, ports and volumes of every component see the upstream
 documentation: [Zabbix in Docker](https://www.zabbix.com/documentation/current/en/manual/installation/containers)
 and [zabbix/zabbix-docker](https://github.com/zabbix/zabbix-docker).
+
+### MCP server
+
+`epicmorg/zabbix-mcp-server` serves MCP (Streamable HTTP) on port `8443`, path `/mcp`. The client sends a Zabbix API
+token (`Authorization: Bearer <token>`), every call runs with the permissions of that token.
+
+```yml
+services:
+  zabbix-mcp:
+    image: epicmorg/zabbix-mcp-server:8.0
+    environment:
+      ZBX_FRONTEND_URL: https://zabbix.example.com/api_jsonrpc.php
+      ZBX_ALLOWEDIP: 192.0.2.0/24
+      ZBX_TLSACCEPT: cert
+      ZBX_TLSCERTFILE: /certs/tls.crt
+      ZBX_TLSKEYFILE: /certs/tls.key
+      # read-only: upstream's default deny list + nothing but *_get
+      ZBX_DENYTOOL_REGEXP_0: ^(item|lld|interface|macro|history)_get$$
+      ZBX_ALLOWTOOL_1: "*_get"
+      ZBX_DENYTOOL_2: "*"
+    volumes:
+      - ./certs:/certs:ro
+    ports:
+      - "8443:8443"
+```
+
+Before exposing it:
+
+* **write tools are on by default** (`problem_close`, `problem_acknowledge`, `maintenance_create`, `maintenance_delete`, ...):
+  use a token of a read-only user and / or the rules above;
+* **plain HTTP by default**, so the API token travels in clear text: set `ZBX_TLSACCEPT=cert` (key readable by uid `1997`) or put a TLS proxy in front;
+* only localhost may connect until `ZBX_ALLOWEDIP` is set (others get `403`);
+* any `ZBX_ALLOWTOOL_*` / `ZBX_DENYTOOL_*` / `*_REGEXP_*` rule **replaces** the default deny list (`item_get`, `lld_get`,
+  `interface_get`, `macro_get`, `history_get`: they can return secrets). The first matching rule wins; all kinds of rules
+  share one numbering, from 0 without gaps (`ZBX_ALLOWTOOL_0` together with `ZBX_DENYTOOL_0` does not start).
 
 ## Notes
 

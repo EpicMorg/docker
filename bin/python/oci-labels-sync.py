@@ -68,6 +68,7 @@ TITLES = {
     'epicmorg/zabbix-agent': 'EpicMorg Zabbix agent',
     'epicmorg/zabbix-agent2': 'EpicMorg Zabbix agent 2',
     'epicmorg/zabbix-java-gateway': 'EpicMorg Zabbix Java gateway',
+    'epicmorg/zabbix-mcp-server': 'EpicMorg Zabbix MCP server',
     'epicmorg/zabbix-proxy-mysql': 'EpicMorg Zabbix proxy (MySQL)',
     'epicmorg/zabbix-proxy-sqlite3': 'EpicMorg Zabbix proxy (SQLite3)',
     'epicmorg/zabbix-server-mysql': 'EpicMorg Zabbix server (MySQL)',
