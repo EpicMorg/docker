@@ -2,6 +2,7 @@
 
 ## 2026
 * `oct` — next (unreleased)
+  * `enodia` 2.3.0; `:2` and `:latest` move from 2.2.1 to 2.3.0; README: the new optional `--state` file needs a writable directory mount.
   * `zabbix-mcp-server`: **new** `8.0`, `latest`, `trunk` - Zabbix's official MCP server (Zabbix API for AI agents) + our CAs and locales; short tool list, no nmap / sudo / PHP. README: write tools and plain HTTP are upstream's defaults, how to make it read-only. Suggested by the private project's fork.
   * CI: `_build-leaf` input `wide-uids` (more subuids for rootless buildah), on for `teamcity-server` - JetBrains' 2020.2 - 2020.2.4 images hold files of uid 3175151 and did not unpack; `Apps - TeamCity Server` by hand takes an `include` regex.
   * `teamcity-server`: every release JetBrains publishes as an image, 9.1.7 - 2026.3.1 (132 releases + `latest`; were 13). JDK 8 for 9.1.7-2019.2, 11 for 2020.1-2022.10, 17 / 21 as before. The cron (Tue/Thu/Sat) builds `latest` + the newest patch of each line (`leaves.py --newest-per-line`), all releases are built after Chain 30 or by hand.
