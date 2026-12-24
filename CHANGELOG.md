@@ -2,6 +2,7 @@
 
 ## 2026
 * `oct` — next (unreleased)
+  * `enodia` 2.3.1 (Keycloak probe: `client-credentials`); `:2` and `:latest` move from 2.3.0 to 2.3.1.
   * CI: `Manual - Build leaves` (`manual.leaf.yml`) - builds and publishes only the given leaf dirs.
   * `enodia` 2.3.0; `:2` and `:latest` move from 2.2.1 to 2.3.0; README: the new optional `--state` file needs a writable directory mount.
   * `zabbix-mcp-server`: **new** `8.0`, `latest`, `trunk` - Zabbix's official MCP server (Zabbix API for AI agents) + our CAs and locales; short tool list, no nmap / sudo / PHP. README: write tools and plain HTTP are upstream's defaults, how to make it read-only. Suggested by the private project's fork.
