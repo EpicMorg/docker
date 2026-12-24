@@ -3,6 +3,7 @@
 ## 2026
 * `oct` — next (unreleased)
   * READMEs: the digest of a tag can differ between docker.io / quay.io / ghcr.io (same image, other layer compression) - they said it was always the same.
+  * `enodia` 2.4.0; `:2` and `:latest` move from 2.3.2 to 2.4.0.
   * `enodia` 2.3.2 (CVE severities in `/metrics` for Ubuntu and the RHEL family); `:2` and `:latest` move from 2.3.1 to 2.3.2.
   * `enodia` 2.3.1 (Keycloak probe: `client-credentials`); `:2` and `:latest` move from 2.3.0 to 2.3.1.
   * CI: `Manual - Build leaves` (`manual.leaf.yml`) - builds and publishes only the given leaf dirs.
